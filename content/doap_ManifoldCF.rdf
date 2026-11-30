@@ -30,10 +30,17 @@
     <shortdesc>Open-source software for transferring content between repositories or search indexes</shortdesc>
     <description>ManifoldCF is an effort to provide an open source framework for connecting source content repositories like Microsoft Sharepoint and EMC Documentum, to target repositories or indexes, such as Apache Solr , OpenSearchServer or ElasticSearch. ManifoldCF also defines a security model for target repositories that permits them to enforce source-repository security policies.</description>
     <bug-database rdf:resource="https://issues.apache.org/jira/browse/CONNECTORS" />
-    <mailing-list rdf:resource="https://manifoldcf.apache.org/en_US/mail.html" />
-    <download-page rdf:resource="https://manifoldcf.apache.org/en_US/download.html" />
+    <mailing-list rdf:resource="https://manifoldcf.apache.org/community/#mailing-lists" />
+    <download-page rdf:resource="https://manifoldcf.apache.org/downloads/" />
     <programming-language>Java</programming-language>
     <category rdf:resource="https://projects.apache.org/category/content" />
+    <release>
+      <Version>
+        <name>apache-manifoldcf</name>
+        <created>2026-07-30</created>
+        <revision>2.31</revision>
+      </Version>
+    </release>
     <release>
       <Version>
         <name>apache-manifoldcf</name>
