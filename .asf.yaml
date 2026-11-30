@@ -4,7 +4,6 @@ staging:
   autostage: preview/*
 
 publish:
-  profile: ~
   whoami: asf-site
 
 github:

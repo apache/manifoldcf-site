@@ -63,7 +63,6 @@ jobs:
 
           cat > .asf.yaml <<'EOF'
           publish:
-            profile: ~
             whoami: asf-site
           EOF
 
