@@ -22,6 +22,21 @@ const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
+const years = Array.from(
+  new Set(posts.map((p) => String(p.data.pubDate.getUTCFullYear())))
+).sort((a, b) => Number(b) - Number(a));
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const topTags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 12)
+  .map(([tag]) => tag);
+
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
@@ -52,49 +67,99 @@ const blogJsonLd = {
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Project Blog</span>
+      <span class="eyebrow">Project Blog &amp; Release Archive</span>
       <h1 id="main-content" tabindex="-1">Apache ManifoldCF&trade; Engineering Blog</h1>
       <p>
-        Release announcements, Java 25 and Virtual Threads deep dives, connector tutorials, and
-        enterprise search security best practices written by ManifoldCF committers.
+        Complete release history from 2010 to {years[0]}, Java 25 and Virtual Threads deep dives,
+        connector tutorials, and enterprise search security best practices written by ManifoldCF
+        committers.
       </p>
-      <div style="margin-block-start: 1.15rem;">
+      <div class="hero-actions-row">
         <a class="btn btn-secondary btn-sm" href={withBase('/rss.xml')}>
           Subscribe via RSS
         </a>
+        <span class="badge badge-neutral">{posts.length} published entries</span>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="grid grid-2">
+      <div class="blog-controls" aria-label="Filter blog posts">
+        <div class="blog-controls-row">
+          <label class="sr-only" for="blog-search">Search blog entries</label>
+          <input
+            id="blog-search"
+            type="search"
+            class="blog-search-input"
+            placeholder="Search releases, connectors, features (e.g. Java 25, Solr, SharePoint, SDK)..."
+          />
+          <label class="sr-only" for="blog-year">Filter by year</label>
+          <select id="blog-year" class="blog-year-select">
+            <option value="all">All years ({years[years.length - 1]}–{years[0]})</option>
+            {years.map((year) => <option value={year}>{year}</option>)}
+          </select>
+        </div>
+
+        <div class="blog-tag-bar" role="group" aria-label="Filter by topic">
+          <button type="button" class="filter-chip is-active" data-tag="all">All Topics</button>
+          {
+            topTags.map((tag) => (
+              <button type="button" class="filter-chip" data-tag={tag}>
+                {tag}
+              </button>
+            ))
+          }
+        </div>
+
+        <p id="blog-count" class="blog-count" aria-live="polite">
+          Showing {posts.length} of {posts.length} posts
+        </p>
+      </div>
+
+      <div id="blog-grid" class="grid grid-2">
         {
-          posts.map((post) => (
-            <article class="card">
-              <header>
-                <div class="blog-meta">
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                  </time>
-                  <span>&middot;</span>
-                  <span>{post.data.author}</span>
-                </div>
-                <h2>
-                  <a class="card-link" href={withBase(`/blog/${post.id}/`)}>
-                    {post.data.title}
-                  </a>
-                </h2>
-              </header>
-              <p>{post.data.summary}</p>
-              <footer>
-                <ul class="tag-list" role="list">
-                  {post.data.tags.map((tag) => <li class="badge">{tag}</li>)}
-                </ul>
-              </footer>
-            </article>
-          ))
+          posts.map((post) => {
+            const year = String(post.data.pubDate.getUTCFullYear());
+            const searchBlob = `${post.data.title} ${post.data.summary} ${post.data.tags.join(' ')} ${year}`.toLowerCase();
+            return (
+              <article
+                class="card blog-card"
+                data-year={year}
+                data-tags={post.data.tags.join('|')}
+                data-search={searchBlob}
+              >
+                <header>
+                  <div class="blog-meta">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                    <span>&middot;</span>
+                    <span>{post.data.author}</span>
+                  </div>
+                  <h2>
+                    <a class="card-link" href={withBase(`/blog/${post.id}/`)}>
+                      {post.data.title}
+                    </a>
+                  </h2>
+                </header>
+                <p>{post.data.summary}</p>
+                <footer>
+                  <ul class="tag-list" role="list">
+                    {post.data.tags.map((tag) => <li class="badge">{tag}</li>)}
+                  </ul>
+                </footer>
+              </article>
+            );
+          })
         }
+      </div>
+
+      <div id="blog-empty" class="callout" hidden style="margin-block-start: 1.5rem;">
+        <h2 style="font-size: 1.15rem; margin-block-end: 0.35rem;">No matching posts found</h2>
+        <p style="margin-block-end: 0; color: var(--color-text-secondary);">
+          Try clearing your search query or selecting a different year or topic filter.
+        </p>
       </div>
 
       <div class="callout" style="margin-block-start: 2.5rem;">
@@ -113,7 +178,141 @@ const blogJsonLd = {
   </section>
 </BaseLayout>
 
+<script>
+  const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
+  const yearSelect = document.getElementById('blog-year') as HTMLSelectElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-chip'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.blog-card'));
+  const countEl = document.getElementById('blog-count');
+  const emptyEl = document.getElementById('blog-empty');
+
+  let activeTag = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    const year = yearSelect?.value ?? 'all';
+    let visible = 0;
+
+    for (const card of cards) {
+      const cardYear = card.dataset.year ?? '';
+      const cardTags = (card.dataset.tags ?? '').split('|');
+      const cardSearch = card.dataset.search ?? '';
+
+      const matchYear = year === 'all' || cardYear === year;
+      const matchTag = activeTag === 'all' || cardTags.includes(activeTag);
+      const matchQuery = !query || cardSearch.includes(query);
+
+      const show = matchYear && matchTag && matchQuery;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+
+    if (countEl) {
+      countEl.textContent = `Showing ${visible} of ${cards.length} posts`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  yearSelect?.addEventListener('change', applyFilters);
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      activeTag = chip.dataset.tag ?? 'all';
+      for (const c of chips) {
+        c.classList.toggle('is-active', c === chip);
+      }
+      applyFilters();
+    });
+  }
+</script>
+
 <style>
+  .hero-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-start: 1.15rem;
+  }
+
+  .blog-controls {
+    display: grid;
+    gap: 0.9rem;
+    margin-block-end: 1.75rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--color-surface-elevated, var(--color-surface));
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .blog-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .blog-search-input {
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text-primary);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .blog-year-select {
+    flex: 0 0 auto;
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text-primary);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .blog-tag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-chip {
+    padding: 0.3rem 0.7rem;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .filter-chip.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .blog-count {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
   .blog-meta {
     display: flex;
     flex-wrap: wrap;
