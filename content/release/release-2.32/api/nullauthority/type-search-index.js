@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"org.apache.manifoldcf.authorities.authorities.nullauthority","l":"Messages"},{"p":"org.apache.manifoldcf.authorities.authorities.nullauthority","l":"NullAuthority"}];updateSearchResults();

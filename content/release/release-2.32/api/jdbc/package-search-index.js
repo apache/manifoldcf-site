@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"org.apache.manifoldcf.authorities.authorities.jdbc"},{"l":"org.apache.manifoldcf.crawler.connectors.jdbc"},{"l":"org.apache.manifoldcf.jdbc"}];updateSearchResults();

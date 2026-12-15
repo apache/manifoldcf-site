@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"org.apache.manifoldcf.authorities.authorities.generic"},{"l":"org.apache.manifoldcf.crawler.connectors.generic"},{"l":"org.apache.manifoldcf.crawler.connectors.generic.api"}];updateSearchResults();
