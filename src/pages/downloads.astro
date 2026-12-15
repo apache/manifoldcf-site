@@ -34,8 +34,13 @@ gpg --verify apache-manifoldcf-${LATEST_RELEASE.version}-bin.tar.gz.asc apache-m
 # 3. Verify SHA-512 checksum
 gpg --print-md SHA512 apache-manifoldcf-${LATEST_RELEASE.version}-bin.tar.gz | diff - apache-manifoldcf-${LATEST_RELEASE.version}-bin.tar.gz.sha512`;
 
-const dockerCmd = `docker pull apache/manifoldcf:${LATEST_RELEASE.version}
-docker run -d -p 8345:8345 --name manifoldcf apache/manifoldcf:${LATEST_RELEASE.version}`;
+const dockerCmd = `# Classic Jetty image
+docker pull apache/manifoldcf:${LATEST_RELEASE.version}
+docker run -d -p 8345:8345 --name manifoldcf apache/manifoldcf:${LATEST_RELEASE.version}
+
+# Spring Boot 4.2 + Modern Admin Console image
+docker pull apache/manifoldcf:${LATEST_RELEASE.version}-spring-boot
+docker run -d -p 8345:8345 --name manifoldcf-sb apache/manifoldcf:${LATEST_RELEASE.version}-spring-boot`;
 
 const latestRows = [
   ...LATEST_RELEASE.artifacts.binary.map((a) => ({ kind: 'Binary Distribution', ...a })),
@@ -60,7 +65,7 @@ const latestRows = [
     </div>
   </section>
 
-  <!-- Latest 2.31 Release -->
+  <!-- Latest 2.32 Release -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -76,8 +81,8 @@ const latestRows = [
           <a class="btn btn-secondary btn-sm" href={LATEST_RELEASE.changesUrl} target="_blank" rel="noopener noreferrer">
             CHANGES.txt
           </a>
-          <a class="btn btn-secondary btn-sm" href={SITE.javadoc231Url} target="_blank" rel="noopener noreferrer">
-            2.31 Javadocs
+          <a class="btn btn-secondary btn-sm" href={SITE.javadocLatestUrl} target="_blank" rel="noopener noreferrer">
+            {LATEST_RELEASE.version} Javadocs
           </a>
         </div>
       </div>
@@ -139,8 +144,9 @@ const latestRows = [
         <span class="badge badge-accent" style="align-self: flex-start;">Container Image</span>
         <h2>Official Docker Image</h2>
         <p>
-          Pull the official Java 25 Apache ManifoldCF container image from Docker Hub and start
-          the single-process instance on port <code>8345</code>.
+          Pull one of the two official Java 25 Apache ManifoldCF container images from Docker Hub:
+          Classic Jetty or Spring Boot 4.2 with the Modern Admin Console. Start the single-process
+          instance on port <code>8345</code>.
         </p>
         <CodeBlock
           id="download-docker-cmd"
@@ -249,7 +255,7 @@ const latestRows = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          Complete Historical Archive (1.0 &ndash; 2.31)
+          Complete Historical Archive (1.0 &ndash; {LATEST_RELEASE.version})
         </a>
       </div>
 

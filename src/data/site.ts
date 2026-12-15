@@ -20,9 +20,9 @@ export const SITE = {
   title: 'Apache ManifoldCF™ — Enterprise Content Integration & Security Trimming',
   description:
     'Open-source enterprise content integration framework connecting SharePoint, CMIS, S3, Google Drive, Confluence, and more to Apache Solr, OpenSearch, and Elasticsearch with native document-level ACL security trimming.',
-  latestVersion: '2.31',
-  latestReleaseDate: 'July 30, 2026',
-  nextVersion: '2.32-SNAPSHOT',
+  latestVersion: '2.32',
+  latestReleaseDate: 'December 9, 2026',
+  nextVersion: '2.33-SNAPSHOT',
   sdkVersion: '1.0.2',
   sdkReleaseDate: 'February 10, 2025',
   githubUrl: 'https://github.com/apache/manifoldcf',
@@ -31,7 +31,7 @@ export const SITE = {
   jiraUrl: 'https://issues.apache.org/jira/projects/CONNECTORS',
   dockerHubUrl: 'https://hub.docker.com/r/apache/manifoldcf',
   deepWikiUrl: 'https://deepwiki.com/apache/manifoldcf',
-  javadoc231Url: 'https://manifoldcf.apache.org/release/release-2.31/api/framework/index.html',
+  javadocLatestUrl: 'https://manifoldcf.apache.org/release/release-2.32/api/framework/index.html',
 };
 
 export interface NavItem {
@@ -63,7 +63,7 @@ export const WIKI_LINKS = [
   },
   {
     title: 'Spring Boot & Modern Admin Console',
-    description: 'Executable WAR (2.32-SNAPSHOT), /ui/ Modern Console, Actuator probes, and Tomcat 11.',
+    description: 'Executable WAR (2.32), /ui/ Modern Console, Actuator probes, and Tomcat 11.',
     href: `${WIKI_BASE}/Spring-Boot-and-Modern-Admin-Console`,
   },
   {
@@ -138,13 +138,13 @@ function makeArtifacts(version: string, archived: boolean): ReleaseEntry['artifa
 }
 
 export const LATEST_RELEASE: ReleaseEntry = {
-  version: '2.31',
-  date: 'July 30, 2026',
+  version: '2.32',
+  date: 'December 9, 2026',
   summary:
-    'Core Modernization (CONNECTORS-1784): Java 25 LTS baseline, Project Loom Virtual Threads across crawling and authority services, embedded Jetty 12.1, ~88K lines of unmaintained legacy connectors removed, and automated Docker CI/CD integration tests.',
+    'Spring Boot 4.2 executable WAR (CONNECTORS-1785), REST API v2 with OpenAPI 3.x and configuration-as-code (GitOps), Modern Admin Console UI (CONNECTORS-1793), SharePoint SOAP connector archived with Apache Axis 1.4 removed (CONNECTORS-1798), Apache Tika 4.2.0, MongoDB driver 5.x, and dual Docker image variants.',
   keysUrl: 'https://downloads.apache.org/manifoldcf/KEYS',
-  changesUrl: 'https://downloads.apache.org/manifoldcf/apache-manifoldcf-2.31/apache-manifoldcf-2.31.CHANGES.txt',
-  artifacts: makeArtifacts('2.31', false),
+  changesUrl: 'https://downloads.apache.org/manifoldcf/apache-manifoldcf-2.32/apache-manifoldcf-2.32.CHANGES.txt',
+  artifacts: makeArtifacts('2.32', false),
 };
 
 export const SDK_RELEASE = {
@@ -174,6 +174,16 @@ export const SDK_RELEASE = {
 };
 
 export const EARLIER_RELEASES: ReleaseEntry[] = [
+  {
+    version: '2.31',
+    date: 'July 30, 2026',
+    summary:
+      'Core Modernization (CONNECTORS-1784): Java 25 LTS baseline, Project Loom Virtual Threads across crawling and authority services, embedded Jetty 12.1, ~88K lines of unmaintained legacy connectors removed, and automated Docker CI/CD integration tests.',
+    keysUrl: 'https://downloads.apache.org/manifoldcf/KEYS',
+    changesUrl:
+      'https://downloads.apache.org/manifoldcf/apache-manifoldcf-2.31/apache-manifoldcf-2.31.CHANGES.txt',
+    artifacts: makeArtifacts('2.31', false),
+  },
   {
     version: '2.30',
     date: 'April 11, 2026',

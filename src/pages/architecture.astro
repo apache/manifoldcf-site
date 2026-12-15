@@ -141,11 +141,11 @@ curl -u admin:admin http://localhost:8345/api/v2/export/yaml`;
   <section class="section section-tinted">
     <div class="container grid grid-2" style="align-items: start; gap: 2rem;">
       <div>
-        <span class="eyebrow">Next Generation ({SITE.nextVersion})</span>
+        <span class="eyebrow">Release {SITE.latestVersion}</span>
         <h2>Spring Boot 4.2, Modern Admin Console &amp; GitOps</h2>
         <p>
-          Building on the Java 25 LTS and Project Loom foundation introduced in Release {SITE.latestVersion},
-          development on <code>trunk</code> adds a unified <strong>Spring Boot 4.2 executable WAR</strong>
+          Building on the Java 25 LTS and Project Loom foundation from Release 2.31,
+          Release {SITE.latestVersion} adds a unified <strong>Spring Boot 4.2 executable WAR</strong>
           alongside the classic Jetty 12.1 distribution:
         </p>
         <ul style="color: var(--color-text-secondary); padding-inline-start: 1.25rem;">
@@ -175,7 +175,7 @@ curl -u admin:admin http://localhost:8345/api/v2/export/yaml`;
 
       <CodeBlock
         id="arch-rest-v2"
-        label="REST API v2 & GitOps Endpoints (trunk)"
+        label={`REST API v2 & GitOps Endpoints (${SITE.latestVersion})`}
         code={restV2Snippet}
         copyLabel="Copy REST API v2 example commands"
       />

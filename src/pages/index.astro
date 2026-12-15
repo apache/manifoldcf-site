@@ -65,10 +65,10 @@ const formatDate = (date: Date) =>
     <div class="container hero-grid">
       <div>
         <div class="hero-badges">
-          <a class="badge" href={withBase('/blog/manifoldcf-2-31-release/')}>
-            Release {SITE.latestVersion} · Java 25 LTS &amp; Virtual Threads
+          <a class="badge" href={withBase('/blog/manifoldcf-2-32-release/')}>
+            Release {SITE.latestVersion} · Spring Boot 4.2 &amp; Modern Admin Console
           </a>
-          <span class="badge badge-accent">Spring Boot 4.2 in trunk</span>
+          <span class="badge badge-accent">REST API v2 &amp; GitOps in 2.32</span>
         </div>
 
         <h1 id="main-content" tabindex="-1">
@@ -111,7 +111,7 @@ const formatDate = (date: Date) =>
         />
         <CodeBlock
           id="hero-springboot-cmd"
-          label={`Preview · Spring Boot 4.2 Executable WAR (${SITE.nextVersion})`}
+          label={`Quick Start · Spring Boot 4.2 Executable WAR (${SITE.latestVersion})`}
           code={springBootQuickstart}
           copyLabel="Copy Spring Boot quick start command"
         />
@@ -165,8 +165,8 @@ const formatDate = (date: Date) =>
             <code>AgentsDaemon</code>, and <code>UserACLServlet</code>, plus embedded Jetty 12.1.
           </p>
           <footer>
-            <a href={withBase('/blog/manifoldcf-2-31-release/')}>
-              Read 2.31 Modernization Notes
+            <a href={withBase('/blog/manifoldcf-2-32-release/')}>
+              Read 2.32 Release Notes
             </a>
           </footer>
         </article>
@@ -180,8 +180,8 @@ const formatDate = (date: Date) =>
           </span>
           <h3>Spring Boot 4.2 &amp; REST API v2</h3>
           <p>
-            In <code>trunk</code> (<code>{SITE.nextVersion}</code>): unified executable WAR,
-            Modern Admin Console (<code>/ui/</code>), OpenAPI 3 / Swagger UI, and GitOps YAML/JSON.
+            In release {SITE.latestVersion}: Spring Boot 4.2 executable WAR, Modern Admin Console
+            (<code>/ui/</code>), OpenAPI 3 / Swagger UI, and GitOps YAML/JSON.
           </p>
           <footer>
             <a href={`${WIKI_BASE}/Spring-Boot-and-Modern-Admin-Console`} target="_blank" rel="noopener noreferrer">
@@ -265,23 +265,23 @@ const formatDate = (date: Date) =>
             </tr>
             <tr>
               <th scope="row">Concurrency</th>
-              <td data-label={`Current Release (${SITE.latestVersion})`}>Project Loom Virtual Threads (<code>CrawlerAgent</code>, <code>AgentsDaemon</code>, <code>UserACLServlet</code>)</td>
-              <td data-label={`Development (${SITE.nextVersion})`}>Project Loom Virtual Threads (<code>spring.threads.virtual.enabled=true</code>)</td>
+              <td data-label={`Current Release (${SITE.latestVersion})`}>Project Loom Virtual Threads in core and Spring Boot (<code>spring.threads.virtual.enabled=true</code>)</td>
+              <td data-label={`Development (${SITE.nextVersion})`}>Project Loom Virtual Threads in core and Spring Boot (<code>spring.threads.virtual.enabled=true</code>)</td>
             </tr>
             <tr>
               <th scope="row">Embedded Web Stack</th>
-              <td data-label={`Current Release (${SITE.latestVersion})`}>Embedded Jetty 12.1</td>
-              <td data-label={`Development (${SITE.nextVersion})`}>Jetty 12.1 + Spring Boot 4.2 executable WAR (Tomcat 11)</td>
+              <td data-label={`Current Release (${SITE.latestVersion})`}>Embedded Jetty 12.1 (classic) + Spring Boot 4.2 executable WAR (Tomcat 11)</td>
+              <td data-label={`Development (${SITE.nextVersion})`}>Embedded Jetty 12.1 (classic) + Spring Boot 4.2 executable WAR (Tomcat 11)</td>
             </tr>
             <tr>
               <th scope="row">Admin Interface</th>
-              <td data-label={`Current Release (${SITE.latestVersion})`}>Classic JSP Crawler-UI (<code>/mcf-crawler-ui</code>)</td>
+              <td data-label={`Current Release (${SITE.latestVersion})`}>Modern Admin Console (<code>/ui/</code>) + Classic Crawler-UI</td>
               <td data-label={`Development (${SITE.nextVersion})`}>Modern Admin Console (<code>/ui/</code>) + Classic Crawler-UI</td>
             </tr>
             <tr>
               <th scope="row">REST APIs</th>
-              <td data-label={`Current Release (${SITE.latestVersion})`}>REST API v1 (<code>/mcf-api-service/json/*</code>) + Authority Service</td>
-              <td data-label={`Development (${SITE.nextVersion})`}>REST API v2 (<code>/api/v2/*</code>, OpenAPI 3, Swagger UI, GitOps) + v1</td>
+              <td data-label={`Current Release (${SITE.latestVersion})`}>REST API v2 (<code>/api/v2/*</code>, OpenAPI 3, Swagger UI, GitOps) + v1 + Authority Service</td>
+              <td data-label={`Development (${SITE.nextVersion})`}>REST API v2 (<code>/api/v2/*</code>, OpenAPI 3, Swagger UI, GitOps) + v1 + Authority Service</td>
             </tr>
             <tr>
               <th scope="row">Extension SDK</th>

@@ -37,6 +37,13 @@
     <release>
       <Version>
         <name>apache-manifoldcf</name>
+        <created>2026-12-09</created>
+        <revision>2.32</revision>
+      </Version>
+    </release>
+    <release>
+      <Version>
+        <name>apache-manifoldcf</name>
         <created>2026-07-30</created>
         <revision>2.31</revision>
       </Version>
