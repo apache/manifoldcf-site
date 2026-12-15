@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!-- MANDATORY: Declare light/dark support early + tiny FOUC-prevention inline script --><meta name="color-scheme" content="light dark"><script>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script><title>Apache ManifoldCF 2.32 Released: Spring Boot 4.2, REST API v2, and the Modern Admin Console | Apache ManifoldCF™ Blog</title><meta name="description" content="Official release announcement for Apache ManifoldCF 2.32 featuring Spring Boot 4.2 executable WAR, REST API v2 with OpenAPI 3.x and GitOps, the Modern Admin Console UI, security hardening, and dual Docker images."><link rel="canonical" href="https://apache.github.io/manifoldcf-site/blog/manifoldcf-2-32-release/"><link rel="icon" type="image/svg+xml" href="/manifoldcf-site/favicon.svg"><link rel="icon" type="image/png" href="/manifoldcf-site/images/favicon.png"><link rel="alternate" type="application/rss+xml" title="Apache ManifoldCF Blog" href="/manifoldcf-site/rss.xml"><!-- Open Graph / Twitter --><meta property="og:type" content="article"><meta property="og:site_name" content="Apache ManifoldCF"><meta property="og:title" content="Apache ManifoldCF 2.32 Released: Spring Boot 4.2, REST API v2, and the Modern Admin Console | Apache ManifoldCF™ Blog"><meta property="og:description" content="Official release announcement for Apache ManifoldCF 2.32 featuring Spring Boot 4.2 executable WAR, REST API v2 with OpenAPI 3.x and GitOps, the Modern Admin Console UI, security hardening, and dual Docker images."><meta property="og:url" content="https://apache.github.io/manifoldcf-site/blog/manifoldcf-2-32-release/"><meta property="og:image" content="https://apache.github.io/manifoldcf-site/images/manifoldcf-logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Apache ManifoldCF 2.32 Released: Spring Boot 4.2, REST API v2, and the Modern Admin Console | Apache ManifoldCF™ Blog"><meta name="twitter:description" content="Official release announcement for Apache ManifoldCF 2.32 featuring Spring Boot 4.2 executable WAR, REST API v2 with OpenAPI 3.x and GitOps, the Modern Admin Console UI, security hardening, and dual Docker images."><meta name="twitter:image" content="https://apache.github.io/manifoldcf-site/images/manifoldcf-logo.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Apache ManifoldCF 2.32 Released: Spring Boot 4.2, REST API v2, and the Modern Admin Console","description":"Official release announcement for Apache ManifoldCF 2.32 featuring Spring Boot 4.2 executable WAR, REST API v2 with OpenAPI 3.x and GitOps, the Modern Admin Console UI, security hardening, and dual Docker images.","datePublished":"2026-12-15","author":{"@type":"Person","name":"Piergiorgio Lucidi"},"publisher":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}}</script><link rel="stylesheet" href="/manifoldcf-site/_astro/architecture.C74fhtx2.css">
+<style>.breadcrumb[data-astro-cid-7jjqptxk]{margin-block-end:.85rem;font-size:.9rem;font-weight:600}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{text-decoration:underline}.article-meta[data-astro-cid-7jjqptxk]{display:flex;flex-wrap:wrap;gap:.5rem;color:var(--color-text-muted);font-size:.95rem;margin-block-start:.5rem}.article-content[data-astro-cid-7jjqptxk] table{inline-size:100%;border-collapse:collapse;margin-block:1.5rem;font-size:.925rem;display:block;overflow-x:auto}.article-content[data-astro-cid-7jjqptxk] th,.article-content[data-astro-cid-7jjqptxk] td{padding:.65rem .9rem;border:1px solid var(--color-border-subtle);text-align:start}.article-content[data-astro-cid-7jjqptxk] thead th{background:var(--color-surface-subtle);font-weight:700}.article-footer[data-astro-cid-7jjqptxk]{margin-block-start:3rem;padding-block-start:1.5rem;border-block-start:1px solid var(--color-border-subtle);display:flex;flex-wrap:wrap;gap:.75rem}
+</style></head> <body> <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a> <header class="site-header"> <div class="container header-inner"> <a class="site-brand" href="/manifoldcf-site/"> <img class="site-brand-mark" src="/manifoldcf-site/favicon.svg" alt="" width="34" height="34"> <span> Apache ManifoldCF&trade;
+<span class="site-brand-sub">Release 2.32 · Java 25 LTS</span> </span> </a> <div class="header-controls"> <nav class="site-nav" aria-label="Primary"> <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> <span>Menu</span> </button> <ul id="site-menu" class="site-menu" popover="auto"> <li> <a href="/manifoldcf-site/"> <span>Home</span>  </a> </li><li> <a href="/manifoldcf-site/architecture/"> <span>Architecture</span>  </a> </li><li> <a href="/manifoldcf-site/downloads/"> <span>Downloads</span>  </a> </li><li> <a href="/manifoldcf-site/blog/" aria-current="page"> <span>Blog</span>  </a> </li><li> <a href="/manifoldcf-site/community/"> <span>Community</span>  </a> </li><li> <a href="/manifoldcf-site/security/"> <span>Security</span>  </a> </li><li> <a href="https://github.com/apache/manifoldcf/wiki" target="_blank" rel="noopener noreferrer"> <span>Wiki Docs</span> <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"> <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path> </svg> </a> </li> </ul> </nav> <button class="theme-toggle" type="button" data-theme-toggle> <span class="theme-opt-dark"> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> <span class="visually-hidden">Switch to dark theme</span> </span> <span class="theme-opt-light"> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path> </svg> <span class="visually-hidden">Switch to light theme</span> </span> </button> </div> </div> </header> <main>  <section class="page-hero" data-astro-cid-7jjqptxk> <div class="container" data-astro-cid-7jjqptxk> <nav aria-label="Breadcrumb" class="breadcrumb" data-astro-cid-7jjqptxk> <a href="/manifoldcf-site/blog/" data-astro-cid-7jjqptxk>&larr; All Blog Articles</a> </nav> <h1 id="main-content" tabindex="-1" data-astro-cid-7jjqptxk>Apache ManifoldCF 2.32 Released: Spring Boot 4.2, REST API v2, and the Modern Admin Console</h1> <div class="article-meta" data-astro-cid-7jjqptxk> <time datetime="2026-12-15T12:00:00.000Z" data-astro-cid-7jjqptxk>December 15, 2026</time> <span data-astro-cid-7jjqptxk>&middot;</span> <span data-astro-cid-7jjqptxk>By Piergiorgio Lucidi</span> </div> <ul class="tag-list" role="list" style="margin-block-start: 0.85rem;" data-astro-cid-7jjqptxk> <li class="badge" data-astro-cid-7jjqptxk>Release</li><li class="badge" data-astro-cid-7jjqptxk>Spring Boot</li><li class="badge" data-astro-cid-7jjqptxk>REST API</li><li class="badge" data-astro-cid-7jjqptxk>Security</li> </ul> </div> </section> <article class="section" data-astro-cid-7jjqptxk> <div class="container" data-astro-cid-7jjqptxk> <div class="prose article-content" data-astro-cid-7jjqptxk> <h2 id="1-key-highlights-at-a-glance">1. Key Highlights at a Glance</h2>
+<p>We are proud to announce the official release of <strong>Apache ManifoldCF 2.32</strong>!</p>
+<p>Release 2.32 delivers the largest set of user-facing changes since the Java 25 modernization in 2.31. It adds a Spring Boot 4.2 runtime, a complete REST API v2 with OpenAPI 3.x and configuration-as-code (GitOps), a new Modern Admin Console UI, and important security hardening.</p>
+<table>
+<thead>
+<tr>
+<th>Feature / Area</th>
+<th>Upgrade / Change</th>
+<th>Key Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spring Boot Runtime</strong></td>
+<td>Spring Boot 4.2 executable WAR (<code>mcf-spring-boot-app.war</code>) on Java 25</td>
+<td>Modern deployment option with virtual threads enabled by default</td>
+</tr>
+<tr>
+<td><strong>REST API v2</strong></td>
+<td><code>/api/v2/*</code>, OpenAPI 3.x, Swagger UI, RFC 9457 errors</td>
+<td>Standard API contract, interactive docs, and automation-ready error responses</td>
+</tr>
+<tr>
+<td><strong>Configuration-as-Code</strong></td>
+<td>Export, dry-run diff, and apply endpoints (<code>/api/v2/config/*</code>)</td>
+<td>GitOps workflows for managing ManifoldCF configuration</td>
+</tr>
+<tr>
+<td><strong>Modern Admin Console</strong></td>
+<td>Single-page UI at <code>/ui/</code> with full Legacy Crawler-UI parity</td>
+<td>Cleaner interface, reports with charts and CSV/JSON export, light/dark mode, 4 locales</td>
+</tr>
+<tr>
+<td><strong>Security Hardening</strong></td>
+<td>SharePoint SOAP connector archived, Apache Axis 1.4 removed</td>
+<td>Resolves 5 Dependabot CVEs; <code>trunk</code> reaches 0 open Dependabot alerts</td>
+</tr>
+<tr>
+<td><strong>Dependency Upgrades</strong></td>
+<td>Apache Tika 4.2.0, MongoDB Java Sync Driver 5.x</td>
+<td>Current upstream libraries and connector fixes</td>
+</tr>
+<tr>
+<td><strong>Docker Images</strong></td>
+<td>Classic Jetty (<code>2.32</code>) and Spring Boot (<code>2.32-spring-boot</code>) variants</td>
+<td>Pick the runtime that fits your deployment</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-spring-boot-42-executable-war">2. Spring Boot 4.2 Executable WAR</h2>
+<p>Apache ManifoldCF 2.32 ships a new Spring Boot 4.2 executable WAR under <strong>CONNECTORS-1785</strong>. It runs on Java 25 with virtual threads enabled and offers a smaller footprint than the classic image.</p>
+<p>The Spring Boot variant includes:</p>
+<ul>
+<li><strong>REST API v2</strong> at <code>/api/v2/*</code> with HTTP Basic authentication.</li>
+<li><strong>RFC 9457 Problem Details</strong> error responses.</li>
+<li><strong>Actuator health and metrics</strong> at <code>/actuator/health</code> and <code>/api/v2/health</code>.</li>
+<li><strong>OpenAPI 3.x</strong> specification at <code>/api/v2/openapi</code>.</li>
+<li><strong>Interactive Swagger UI</strong> at <code>/mcf-api-service/swagger-ui</code>.</li>
+<li><strong>Configuration-as-Code (GitOps)</strong> with declarative export, dry-run diff, and apply endpoints at <code>/api/v2/config/*</code>.</li>
+</ul>
+<p>The classic Jetty distribution remains available. Legacy endpoints keep backwards compatibility in both variants: the Legacy Crawler-UI (<code>/login.jsp</code>), REST API v1 (<code>/mcf-api-service/json/*</code>), and Authority Service (<code>/mcf-authority-service/UserACLs</code>).</p>
+<h2 id="3-modern-admin-console-ui">3. Modern Admin Console UI</h2>
+<p>Under <strong>CONNECTORS-1793</strong>, version 2.32 introduces a modern single-page Admin Console at <code>/ui/</code>.</p>
+<p>The new console provides:</p>
+<ul>
+<li>Full parity with the Legacy Crawler-UI and a dynamic bridge for connector configuration forms.</li>
+<li>All 6 status and history reports with interactive SVG charts and CSV/JSON export.</li>
+<li>A live activity tail drawer for monitoring running jobs.</li>
+<li>Visual dry-run diff cards for GitOps configuration changes.</li>
+<li>Light and dark mode.</li>
+<li>Four UI locales: English, Spanish, Japanese, and Chinese.</li>
+<li>A headless-Chrome Selenium end-to-end test suite (<code>ModernAdminUiBrowserEndToEndTest</code>).</li>
+</ul>
+<h2 id="4-security-hardening--dependency-upgrades">4. Security Hardening &#x26; Dependency Upgrades</h2>
+<p>Security was a major focus of this release.</p>
+<ul>
+<li><strong>SharePoint SOAP connector archived (CONNECTORS-1798):</strong> The legacy SOAP-based SharePoint connector moved to <code>legacy-connectors/sharepoint/</code>. End-of-life <code>org.apache.axis:axis:1.4</code> was removed from both the Maven and Ant builds. This resolves five Dependabot CVEs: <code>CVE-2023-40743</code>, <code>CVE-2019-0227</code>, <code>CVE-2018-8032</code>, <code>CVE-2014-3596</code>, and <code>CVE-2012-5784</code>. The <code>trunk</code> branch now has <strong>0 open Dependabot alerts</strong>.</li>
+<li><strong>Apache Tika 4.2.0 (CONNECTORS-1788):</strong> The Tika transformation connector and core dependencies were upgraded to Apache Tika 4.2.0.</li>
+<li><strong>MongoDB Java Sync Driver 5.x (CONNECTORS-1791):</strong> The MongoDB output connector was upgraded to the 5.x driver, and the GridFS connector was cleaned up.</li>
+<li><strong>Additional hardening (CONNECTORS-1789, CONNECTORS-1792):</strong> Strict sort column validation and canonical mapping were added for repository connection queue and history reports. The unused <code>TrustingSSLSocketFactoryProducer</code> class was removed. Maven and Ant dependencies were updated against Dependabot and Trivy findings, and <code>SECURITY.md</code> was published.</li>
+</ul>
+<blockquote>
+<p><strong>Breaking change:</strong> If your <code>connectors.xml</code> references <code>SharePointRepository</code>, <code>SharePointAuthority</code>, or <code>SharePointADAuthority</code>, remove those entries when you upgrade to 2.32. The legacy SOAP SharePoint connectors are no longer part of the active build.</p>
+</blockquote>
+<h2 id="5-docker-images-cicd--end-to-end-testing">5. Docker Images, CI/CD &#x26; End-to-End Testing</h2>
+<p>Release 2.32 publishes two official Docker image variants on <a href="https://hub.docker.com/r/apache/manifoldcf/tags">Docker Hub (<code>apache/manifoldcf</code>)</a>:</p>
+<ul>
+<li><strong>Classic Jetty (<code>Dockerfile</code>):</strong> <code>apache/manifoldcf:2.32</code> (also tagged <code>latest</code>).</li>
+<li><strong>Spring Boot (<code>Dockerfile.spring-boot</code>):</strong> <code>apache/manifoldcf:2.32-spring-boot</code> (also tagged <code>spring-boot</code>), with a built-in <code>/actuator/health</code> <code>HEALTHCHECK</code> and a smaller footprint.</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark-dimmed" style="background-color:#fff;--shiki-dark-bg:#22272e;color:#24292e;--shiki-dark:#adbac7; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#768390"># Run the Spring Boot 4.2 + Modern Admin Console image</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="color:#032F62;--shiki-dark:#96D0FF"> run</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -d</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> --name</span><span style="color:#032F62;--shiki-dark:#96D0FF"> manifoldcf-sb</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -p</span><span style="color:#032F62;--shiki-dark:#96D0FF"> 8345:8345</span><span style="color:#032F62;--shiki-dark:#96D0FF"> apache/manifoldcf:2.32-spring-boot</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#768390"># Run the Classic Jetty image</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="color:#032F62;--shiki-dark:#96D0FF"> run</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -d</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> --name</span><span style="color:#032F62;--shiki-dark:#96D0FF"> manifoldcf</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -p</span><span style="color:#032F62;--shiki-dark:#96D0FF"> 8345:8345</span><span style="color:#032F62;--shiki-dark:#96D0FF"> apache/manifoldcf:2.32</span></span></code></pre>
+<p>The release also includes:</p>
+<ul>
+<li><strong>CI/CD modernization (CONNECTORS-1790):</strong> A new Ant CI workflow and updated GitHub Actions workflows using the latest ASF-approved patterns.</li>
+<li><strong>Distribution and Docker E2E suite (PR #198):</strong> A zero-dependency Python 3 black-box test runner (<code>src/test/e2e/e2e_test.py</code>) that validates both the <code>legacy</code> and <code>spring-boot</code> local examples and Docker images. It covers a full FileSystem to NullOutput crawl, UI login, the Authority Service, REST v1/v2, OpenAPI/Swagger, and GitOps export.</li>
+</ul>
+<h2 id="6-website-technical-wiki--sdk">6. Website, Technical Wiki &#x26; SDK</h2>
+<ul>
+<li><strong>Brand new website (CONNECTORS-1495):</strong> The Apache ManifoldCF project website was modernized.</li>
+<li><strong>Official GitHub Technical Wiki (CONNECTORS-1796):</strong> The <a href="https://github.com/apache/manifoldcf/wiki">Apache ManifoldCF GitHub Wiki</a> was enabled and populated with guides for Spring Boot, the Modern Admin Console, REST API v2 and GitOps, Docker images, the SDK, and all connectors.</li>
+<li><strong>SDK modernization (CONNECTORS-1797):</strong> The Apache ManifoldCF SDK was updated for Java 25 and ManifoldCF 2.31/2.32 Spring Boot support, with bug fixes and developer experience improvements.</li>
+</ul>
+<h2 id="7-how-to-upgrade-to-apache-manifoldcf-232">7. How to Upgrade to Apache ManifoldCF 2.32</h2>
+<p><strong>Prerequisites:</strong> OpenJDK 25 or higher.</p>
+<p><strong>Docker Quickstart:</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark-dimmed" style="background-color:#fff;--shiki-dark-bg:#22272e;color:#24292e;--shiki-dark:#adbac7; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="color:#032F62;--shiki-dark:#96D0FF"> pull</span><span style="color:#032F62;--shiki-dark:#96D0FF"> apache/manifoldcf:2.32</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="color:#032F62;--shiki-dark:#96D0FF"> run</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -d</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -p</span><span style="color:#032F62;--shiki-dark:#96D0FF"> 8345:8345</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> --name</span><span style="color:#032F62;--shiki-dark:#96D0FF"> manifoldcf</span><span style="color:#032F62;--shiki-dark:#96D0FF"> apache/manifoldcf:2.32</span></span></code></pre>
+<p><strong>Spring Boot Quickstart:</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark-dimmed" style="background-color:#fff;--shiki-dark-bg:#22272e;color:#24292e;--shiki-dark:#adbac7; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="color:#032F62;--shiki-dark:#96D0FF"> pull</span><span style="color:#032F62;--shiki-dark:#96D0FF"> apache/manifoldcf:2.32-spring-boot</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="color:#032F62;--shiki-dark:#96D0FF"> run</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -d</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> -p</span><span style="color:#032F62;--shiki-dark:#96D0FF"> 8345:8345</span><span style="color:#005CC5;--shiki-dark:#6CB6FF"> --name</span><span style="color:#032F62;--shiki-dark:#96D0FF"> manifoldcf-sb</span><span style="color:#032F62;--shiki-dark:#96D0FF"> apache/manifoldcf:2.32-spring-boot</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#768390"># Modern Admin Console -> http://localhost:8345/ui/</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#768390"># OpenAPI / Swagger UI -> http://localhost:8345/mcf-api-service/swagger-ui</span></span></code></pre>
+<p>Before upgrading, remove any <code>SharePointRepository</code>, <code>SharePointAuthority</code>, or <code>SharePointADAuthority</code> entries from <code>connectors.xml</code> if you used the legacy SOAP-based SharePoint connectors.</p>
+<p>For migration guides and deployment details, see the <a href="https://github.com/apache/manifoldcf/wiki">Technical Wiki</a>, the <a href="https://github.com/apache/manifoldcf/releases/tag/release-2.32">full release notes</a>, and the attached <code>apache-manifoldcf-2.32.CHANGES.txt</code>.</p>
+<h2 id="8-acknowledgments--community">8. Acknowledgments &#x26; Community</h2>
+<p>This release was made possible by the dedicated work of the Apache ManifoldCF PMC and community contributors. Thank you to all developers, testers, and users who provided feedback during the 2.32 development cycle.</p>
+<ul>
+<li><strong>GitHub Repository:</strong> <a href="https://github.com/apache/manifoldcf">apache/manifoldcf</a></li>
+<li><strong>Release Notes:</strong> <a href="https://github.com/apache/manifoldcf/releases/tag/release-2.32">Release 2.32</a></li>
+<li><strong>Technical Wiki:</strong> <a href="https://github.com/apache/manifoldcf/wiki">github.com/apache/manifoldcf/wiki</a></li>
+<li><strong>Issue Tracker:</strong> <a href="https://issues.apache.org/jira/projects/CONNECTORS">Apache Jira (CONNECTORS)</a></li>
+<li><strong>Mailing Lists:</strong> <code>dev@manifoldcf.apache.org</code> / <code>user@manifoldcf.apache.org</code></li>
+</ul> </div> <footer class="article-footer" data-astro-cid-7jjqptxk> <a class="btn btn-secondary btn-sm" href="/manifoldcf-site/blog/" data-astro-cid-7jjqptxk>&larr; Back to Blog</a> <a class="btn btn-primary btn-sm" href="/manifoldcf-site/downloads/" data-astro-cid-7jjqptxk>Download ManifoldCF</a> </footer> </div> </article>  </main> <footer class="site-footer"> <div class="container"> <div class="footer-grid"> <div> <a href="https://www.apache.org/foundation/sponsorship.html" target="_blank" rel="noopener noreferrer"> <img src="/manifoldcf-site/images/support-apache.png" alt="Support The Apache Software Foundation" width="112" height="112" loading="lazy"> </a> <p style="margin-block: 0.75rem 0; font-size: 0.9rem; color: var(--color-text-secondary); max-inline-size: 28ch;">
+Apache ManifoldCF&trade; is an open-source project of The Apache Software Foundation.
+</p> </div> <div> <h2 class="footer-heading">Project</h2> <ul class="footer-list" role="list"> <li><a href="/manifoldcf-site/architecture/">Architecture &amp; Connectors</a></li> <li><a href="/manifoldcf-site/downloads/">Downloads &amp; Verification</a></li> <li><a href="/manifoldcf-site/blog/">Project Blog</a></li> <li><a href="/manifoldcf-site/rss.xml">Blog RSS Feed</a></li> <li><a href="/manifoldcf-site/community/">Community &amp; Team</a></li> <li><a href="/manifoldcf-site/security/">Security Policy</a></li> </ul> </div> <div> <h2 class="footer-heading">Documentation &amp; Code</h2> <ul class="footer-list" role="list"> <li><a href="https://github.com/apache/manifoldcf/wiki" target="_blank" rel="noopener noreferrer">GitHub Technical Wiki</a></li> <li><a href="https://github.com/apache/manifoldcf/wiki/How-to-Build-and-Deploy" target="_blank" rel="noopener noreferrer">Build &amp; Deploy Guide</a></li> <li><a href="https://github.com/apache/manifoldcf/wiki/Spring-Boot-and-Modern-Admin-Console" target="_blank" rel="noopener noreferrer">Spring Boot &amp; Modern UI</a></li> <li><a href="https://manifoldcf.apache.org/release/release-2.32/api/framework/index.html" target="_blank" rel="noopener noreferrer">Release 2.32 Javadocs</a></li> <li><a href="https://github.com/apache/manifoldcf" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li> <li><a href="https://issues.apache.org/jira/projects/CONNECTORS" target="_blank" rel="noopener noreferrer">Apache Jira (CONNECTORS)</a></li> <li><a href="https://hub.docker.com/r/apache/manifoldcf" target="_blank" rel="noopener noreferrer">Official Docker Images</a></li> </ul> </div> <div> <h2 class="footer-heading">Apache Software Foundation</h2> <ul class="footer-list" role="list"> <li> <a href="https://www.apache.org/" target="_blank" rel="noopener noreferrer"> Apache Software Foundation </a> </li><li> <a href="https://www.apache.org/licenses/" target="_blank" rel="noopener noreferrer"> License (Apache 2.0) </a> </li><li> <a href="https://www.apache.org/security/" target="_blank" rel="noopener noreferrer"> Security </a> </li><li> <a href="https://www.apache.org/events/current-event.html" target="_blank" rel="noopener noreferrer"> Events </a> </li><li> <a href="https://www.apache.org/foundation/sponsorship.html" target="_blank" rel="noopener noreferrer"> Sponsorship </a> </li><li> <a href="https://privacy.apache.org/policies/privacy-policy-public.html" target="_blank" rel="noopener noreferrer"> Privacy Policy </a> </li><li> <a href="https://www.apache.org/foundation/thanks.html" target="_blank" rel="noopener noreferrer"> Thanks </a> </li> </ul> </div> <div> <h2 class="footer-heading">Related Apache Projects</h2> <ul class="footer-list" role="list"> <li> <a href="https://solr.apache.org/" target="_blank" rel="noopener noreferrer"> Apache Solr </a> </li><li> <a href="https://tika.apache.org/" target="_blank" rel="noopener noreferrer"> Apache Tika </a> </li><li> <a href="https://lucene.apache.org/" target="_blank" rel="noopener noreferrer"> Apache Lucene </a> </li><li> <a href="https://opennlp.apache.org/" target="_blank" rel="noopener noreferrer"> Apache OpenNLP </a> </li><li> <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer"> Apache Kafka </a> </li><li> <a href="https://nutch.apache.org/" target="_blank" rel="noopener noreferrer"> Apache Nutch </a> </li> </ul> </div> </div> <div class="footer-legal"> <p>
+Copyright &copy; 2009&ndash;2026 <a href="https://www.apache.org/">The Apache Software Foundation</a>,
+        licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.
+</p> <p>
+Apache ManifoldCF, ManifoldCF, Apache Solr, Apache Tika, Apache Lucene, Apache OpenNLP, Apache Kafka, Apache,
+        the Apache feather logo, and the Apache ManifoldCF logo are registered trademarks or trademarks of
+        The Apache Software Foundation in the United States and other countries. All other marks mentioned may be
+        trademarks or registered trademarks of their respective owners.
+</p> </div> </div> </footer> <script type="module" src="/manifoldcf-site/_astro/BaseLayout.astro_astro_type_script_index_0_lang.-12SYQMH.js"></script> </body> </html> 
